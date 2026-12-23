@@ -2,6 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script>
+  // refreshing the homepage replays the intro (delete this block to turn that off)
+  if (performance.getEntriesByType("navigation")[0]?.type === "reload") location.replace("index.html");
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stacey Cho</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
