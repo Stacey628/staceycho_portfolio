@@ -1,0 +1,62 @@
+/* Shared by every page: background, header, menu */
+  :root { --blue: #87FEFF; --gray: #ADADAD; --side: 4.7vw; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Instrument Sans', sans-serif;
+    font-weight: 500;
+    color: #000;
+    background: #FFF;
+    min-height: 100vh;
+  }
+  /* pale ice (also the fallback if the moving surface can't load) */
+  body::before {
+    content: ''; position: fixed; inset: 0; z-index: -3;
+    background: url('ICE.png') center / cover no-repeat;
+    opacity: .22;
+  }
+  #ice  { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
+  /* dust sits above the ice, behind the content */
+  #dust { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+
+  .page { max-width: 1630px; margin: 0 auto; padding: 0 var(--side) 80px; }
+
+  header {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 20px;
+    position: sticky; top: 0; z-index: 5;          /* follows you as you scroll */
+    padding: 22px 0; margin: 34px 0 28px;
+  }
+  /* blur under the header: strong at the top, fading out at the bottom */
+  header::before, header::after {
+    content: ''; position: absolute; z-index: -1; pointer-events: none;
+    top: 0; bottom: -36px; left: calc(50% - 50vw); right: calc(50% - 50vw);
+    opacity: 0; transition: opacity .3s;
+  }
+  header::before {
+    -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+    background: linear-gradient(rgba(240, 245, 251, .7), rgba(240, 245, 251, 0));
+    -webkit-mask-image: linear-gradient(#000 55%, transparent 90%);
+            mask-image: linear-gradient(#000 55%, transparent 90%);
+  }
+  header::after {
+    -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+    -webkit-mask-image: linear-gradient(transparent 45%, #000 65%, transparent);
+            mask-image: linear-gradient(transparent 45%, #000 65%, transparent);
+  }
+  header.scrolled::before, header.scrolled::after { opacity: 1; }
+  .name { font-size: clamp(2rem, 4vw, 4rem); line-height: 1.1; color: inherit; text-decoration: none; }
+  nav { display: flex; gap: clamp(20px, 4vw, 60px); position: relative; isolation: isolate; }
+  nav a {
+    color: inherit; text-decoration: none;
+    font-size: clamp(1.05rem, 1.7vw, 1.75rem); padding: 4px 2px;
+  }
+  /* blue glows behind the menu: .lock stays on the clicked page, .slime follows the mouse */
+  .lock, .slime {
+    position: absolute; top: 0; left: 0; z-index: -1; pointer-events: none;
+    background: var(--blue); border-radius: 3px;
+  }
+  .lock  { filter: blur(4px); opacity: 1; box-shadow: 0 0 8px 2px var(--blue); transition: transform .2s; }
+  .slime { filter: blur(6px); opacity: 0; transition: opacity .3s; }
+  .slime.on { opacity: .75; }
+  .lock.pop { animation: pop .45s ease-out; }
+  @keyframes pop { 40% { transform: scale(1.08, 1.12); filter: blur(6px) brightness(1.05); } }

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stacey Cho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+  .hero { position: relative; width: 100%; aspect-ratio: 1468 / 454; min-height: 220px; background: var(--gray); overflow: hidden; }
+  .hero h1 {
+    position: absolute; top: 5%; left: 2%; z-index: 1;
+    color: #FFF; font-weight: 500; font-size: clamp(1.6rem, 3.2vw, 3.25rem);
+  }
+  .caption { text-align: right; color: #55606C; font-size: clamp(.8rem, 1vw, 1rem); line-height: 1.25; margin-top: 18px; }
+
+  .projects-head {
+    scroll-margin-top: 130px; display: flex; justify-content: space-between; align-items: flex-start;
+    flex-wrap: wrap; gap: 24px; margin: 60px 0 42px;
+  }
+  .projects-head h2 { font-weight: 500; font-size: clamp(2rem, 3vw, 3rem); }
+  .filters { display: flex; gap: 24px; align-items: flex-start; flex: 0 1 900px; }
+  .filters > span { font-size: clamp(1rem, 1.35vw, 1.4rem); white-space: nowrap; padding-top: 6px; }
+  .pills { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; flex: 1; }
+  .pills button {
+    font: inherit; font-size: 1rem; color: #000; cursor: pointer;
+    min-width: 30%; height: 38px; padding: 0 14px;
+    background: var(--gray); border: 0; border-radius: 4px; transition: background .2s, box-shadow .2s;
+  }
+  .pills button:hover { box-shadow: 0 0 14px var(--blue); }
+  .pills button[aria-pressed="true"] { background: var(--blue); box-shadow: 0 0 14px var(--blue); }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 37px; }
+  .card[hidden] { display: none; }
+  .box { aspect-ratio: 16 / 10; background: var(--gray); border-radius: 2px; overflow: hidden; }
+  /* videos you drop into a box or the hero will fill it */
+  .box > video, .box > iframe, .hero > video, .hero > iframe {
+    width: 100%; height: 100%; border: 0; object-fit: cover; display: block;
+  }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .filters { flex-basis: 100%; flex-direction: column; gap: 10px; }
+    .pills { justify-content: flex-start; width: 100%; }
+  }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <script src="../shared/grain.js"></script>
+  <script src="../shared/intro.js"></script>
+
+  <div class="page">
+    <header>
+      <a class="name" href="../home/home.html">STACEY CHO</a>
+      <nav>
+        <a href="#projects" aria-current="page">Projects</a>
+        <a href="../about/about.html">About</a>
+        <a href="../archived/archived.html">Archived</a>
+      </nav>
+    </header>
+    <section class="hero">
+      <h1>Design Engineer</h1>
+      <!-- put your hero video here -->
+    </section>
+    <p class="caption">“Passions” (2026)<br>Fully custom developed with Unity, Maya, VFX</p>
+
+    <div class="projects-head" id="projects">
+      <h2>Projects</h2>
+      <div class="filters">
+        <span>Filter by keywords:</span>
+        <div class="pills">
+        <button type="button" aria-pressed="false" data-filter="keyword 1">Keyword 1</button>
+        <button type="button" aria-pressed="false" data-filter="keyword 2">Keyword 2</button>
+        <button type="button" aria-pressed="false" data-filter="keyword 3">Keyword 3</button>
+        <button type="button" aria-pressed="false" data-filter="keyword 4">Keyword 4</button>
+        <button type="button" aria-pressed="false" data-filter="keyword 5">Keyword 5</button>
+        <button type="button" aria-pressed="false" data-filter="keyword 6">Keyword 6</button>
+        </div>
+      </div>
+    </div>
+
+    <main class="grid">
+      <!-- To tag a project, edit data-keywords (separate with commas).
+           Each word must match a button's data-filter. -->
+      <!-- Project 1 -->
+      <article class="card" data-keywords="keyword 1, keyword 2">
+        <div class="box" aria-label="Project 1 video placeholder"></div>
+      </article>
+      <!-- Project 2 -->
+      <article class="card" data-keywords="keyword 2, keyword 3">
+        <div class="box" aria-label="Project 2 video placeholder"></div>
+      </article>
+      <!-- Project 3 -->
+      <article class="card" data-keywords="keyword 3, keyword 4">
+        <div class="box" aria-label="Project 3 video placeholder"></div>
+      </article>
+      <!-- Project 4 -->
+      <article class="card" data-keywords="keyword 4, keyword 5">
+        <div class="box" aria-label="Project 4 video placeholder"></div>
+      </article>
+      <!-- Project 5 -->
+      <article class="card" data-keywords="keyword 5, keyword 6">
+        <div class="box" aria-label="Project 5 video placeholder"></div>
+      </article>
+      <!-- Project 6 -->
+      <article class="card" data-keywords="keyword 6, keyword 1">
+        <div class="box" aria-label="Project 6 video placeholder"></div>
+      </article>
+    </main>
+
+  </div>
+
+<script src="../shared/main.js"></script>
+<script>
+// ---------- keyword filtering (shows projects matching any selected keyword) ----------
+const buttons = [...document.querySelectorAll('.pills button')];
+const cards = [...document.querySelectorAll('.card')];
+buttons.forEach(btn => btn.addEventListener('click', () => {
+  btn.setAttribute('aria-pressed', btn.getAttribute('aria-pressed') !== 'true');
+  const on = buttons.filter(b => b.getAttribute('aria-pressed') === 'true')
+                    .map(b => b.dataset.filter.toLowerCase());
+  cards.forEach(card => {
+    const tags = card.dataset.keywords.toLowerCase().split(',').map(t => t.trim());
+    card.hidden = on.length > 0 && !on.some(k => tags.includes(k));
+  });
+}));
+</script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | Stacey Cho</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500&family=Inter:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/style.css">
+<style>
+  #reveal {
+    position: fixed; inset: 0; z-index: 20; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    background: #E6ECF2;
+  }
+  #reveal::before {                 /* the glass, scaled up a little to hide its soft edges */
+    content: ''; position: absolute; inset: -7%;
+    background: url('glass.jpg') center / cover no-repeat;
+  }
+  .photos { position: relative; display: flex; align-items: stretch; gap: 2.4vw; width: min(80vw, 125vh); aspect-ratio: 2.32; }
+  .photos img {
+    min-width: 0; flex: 307 1 0; height: 100%; object-fit: cover;
+    opacity: 0; filter: blur(16px); transform: translateY(14px);
+    transition: opacity .7s, filter .8s, transform .8s;
+    transition-timing-function: ease-out;
+  }
+  .photos img:first-child { flex-grow: 362; }
+  .photos img:nth-child(2) { transition-delay: .15s; }
+  .photos img:nth-child(3) { transition-delay: .3s; }
+  #reveal.show img { opacity: 1; filter: blur(0); transform: none; }
+  #reveal.dissolving { background: none; }
+  #reveal.dissolving::before { display: none; }
+  @media (max-width: 600px) { .photos { flex-direction: column; aspect-ratio: auto; height: 80vh; }
+                              .photos img, .photos img:first-child, .photos img:nth-child(2) { flex: 1 1 0; min-height: 0; width: 100%; } }
+  @media (prefers-reduced-motion: reduce) { #reveal { display: none; } }
+
+  /* text you add below the header: Inter Medium, blue-grey */
+  .content { font-family: 'Inter', sans-serif; font-weight: 500; color: #6F7C8D; min-height: 60vh; }
+</style>
+</head>
+<body>
+  <script src="../shared/grain.js"></script>
+  <script src="../shared/intro.js"></script>
+  <!-- ribbed glass with three photos; dissolves into the page -->
+  <div id="reveal" aria-hidden="true">
+    <div class="photos">
+      <img src="A1.png" alt="">
+      <img src="A2.png" alt="">
+      <img src="A3.png" alt="">
+    </div>
+  </div>
+
+  <div class="page">
+    <header>
+      <a class="name" href="../home/home.html">STACEY CHO</a>
+      <nav>
+        <a href="../home/home.html#projects">Projects</a>
+        <a href="../about/about.html" aria-current="page">About</a>
+        <a href="../archived/archived.html">Archived</a>
+      </nav>
+    </header>
+
+    <main class="content">
+      <!-- About content goes here -->
+    </main>
+
+  </div>
+
+<script src="../shared/main.js"></script>
+<script src="about-intro.js"></script>
+</body>
+</html>
