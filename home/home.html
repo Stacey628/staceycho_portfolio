@@ -50,20 +50,6 @@
 </style>
 </head>
 
-<script>
-  const SKIP_START = 1;    // seconds of black at the beginning
-  const SKIP_END = 1;    // seconds of black at the end
-  const banner = document.querySelector('.hero video');
-  (function watch() {
-    if (banner.duration && (banner.currentTime < SKIP_START ||
-        banner.currentTime > banner.duration - SKIP_END)) {
-      banner.currentTime = SKIP_START;
-    }
-    requestAnimationFrame(watch);
-  })();
-</script>
-
-
 <body>
   <script src="../shared/grain.js"></script>
   <script src="../shared/intro.js"></script>
