@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../shared/style.css">
 <style>
   
-  .hero { position: relative; width: 100%; aspect-ratio: 3840 / 1200; background: var(--gray); overflow: hidden; }
+  .hero { position: relative; width: 100%; aspect-ratio: 3840 / 1200; background: var(--gray); overflow: hidden; margin-top: 32px; }
   .hero h1 {
     position: absolute; top: 5%; left: 2%; z-index: 1;
     color: #FFF; font-weight: 500; font-size: clamp(1.6rem, 3.2vw, 3.25rem);
@@ -19,7 +19,7 @@
 
   .projects-head {
     scroll-margin-top: 130px; display: flex; justify-content: space-between; align-items: flex-start;
-    flex-wrap: wrap; gap: 24px; margin: 60px 0 42px;
+    flex-wrap: wrap; gap: 24px; margin: 90px 0 42px;
   }
   .projects-head h2 { font-weight: 500; font-size: clamp(2rem, 3vw, 3rem); }
   .filters { display: flex; gap: 24px; align-items: flex-start; flex: 0 1 900px; }
@@ -49,6 +49,21 @@
   @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
 </style>
 </head>
+
+<script>
+  const SKIP_START = 1;    // seconds of black at the beginning
+  const SKIP_END = 1;    // seconds of black at the end
+  const banner = document.querySelector('.hero video');
+  (function watch() {
+    if (banner.duration && (banner.currentTime < SKIP_START ||
+        banner.currentTime > banner.duration - SKIP_END)) {
+      banner.currentTime = SKIP_START;
+    }
+    requestAnimationFrame(watch);
+  })();
+</script>
+
+
 <body>
   <script src="../shared/grain.js"></script>
   <script src="../shared/intro.js"></script>
