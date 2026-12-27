@@ -1,5 +1,5 @@
 /* Shared by every page: background, header, menu */
-  :root { --blue: #87FEFF; --gray: #ADADAD; --side: 4.7vw; }
+  :root { --blue: #87FEFF; --gray: #ADADAD; --side: 7vw; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     font-family: 'Instrument Sans', sans-serif;
@@ -24,7 +24,7 @@
     display: flex; align-items: center; justify-content: space-between;
     flex-wrap: wrap; gap: 20px;
     position: sticky; top: 0; z-index: 5;          /* follows you as you scroll */
-    padding: 22px 0; margin: 34px 0 28px;
+    padding: 16px 0; margin: 20px 0 28px;
   }
   /* blur under the header: strong at the top, fading out at the bottom */
   header::before, header::after {
@@ -44,11 +44,11 @@
             mask-image: linear-gradient(transparent 45%, #000 65%, transparent);
   }
   header.scrolled::before, header.scrolled::after { opacity: 1; }
-  .name { font-size: clamp(2rem, 4vw, 4rem); line-height: 1.1; color: inherit; text-decoration: none; }
-  nav { display: flex; gap: clamp(20px, 4vw, 60px); position: relative; isolation: isolate; }
+  .name { font-size: clamp(2.3rem, 4.3vw, 4.4rem); line-height: 1.1; color: inherit; text-decoration: none; }
+  nav { display: flex; gap: clamp(18px, 3vw, 46px); position: relative; isolation: isolate; }
   nav a {
     color: inherit; text-decoration: none;
-    font-size: clamp(1.05rem, 1.7vw, 1.75rem); padding: 4px 2px;
+    font-size: clamp(1rem, 1.4vw, 1.45rem); padding: 4px 2px;
   }
   /* blue glows behind the menu: .lock stays on the clicked page, .slime follows the mouse */
   .lock, .slime {

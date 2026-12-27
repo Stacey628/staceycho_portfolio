@@ -10,24 +10,55 @@
 <link rel="stylesheet" href="../shared/style.css">
 <style>
   
-  .hero { position: relative; width: 100%; aspect-ratio: 3840 / 1200; background: var(--gray); overflow: hidden; margin-top: 32px; }
-  .hero h1 {
-    position: absolute; top: 5%; left: 2%; z-index: 1;
-    color: #FFF; font-weight: 500; font-size: clamp(1.6rem, 3.2vw, 3.25rem);
+  /* ---- intro statement ---- */
+  .intro-block { margin-top: -18px; }   /* more negative = closer to the name */
+  .intro { font-size: clamp(1.15rem, 1.7vw, 1.8rem); line-height: 1.35; }
+  .glow { position: relative; isolation: isolate; white-space: nowrap; }
+  .glow::before {
+    content: ''; position: absolute; inset: 8% -3px; z-index: -1;
+    background: var(--blue); opacity: .55; filter: blur(8px); border-radius: 3px;
   }
-  .caption { text-align: right; color: #55606C; font-size: clamp(.8rem, 1vw, 1rem); line-height: 1.25; margin-top: 18px; }
+  .sub { color: #45494F; font-size: clamp(.85rem, 1vw, 1.1rem); margin-top: 10px; }
 
-  .projects-head {
-    scroll-margin-top: 130px; display: flex; justify-content: space-between; align-items: flex-start;
-    flex-wrap: wrap; gap: 24px; margin: 90px 0 42px;
+  /* ---- "worked at or with" ticker ---- */
+  .worked { display: flex; align-items: center; gap: 2.6vw; margin-top: 34px; font-size: clamp(.85rem, 1.05vw, 1.15rem); }
+  .worked-label { white-space: nowrap; }
+  .marquee {
+    flex: 1; min-width: 0; overflow: hidden; padding: 6px 0;   /* room for the glow */
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
   }
-  .projects-head h2 { font-weight: 500; font-size: clamp(2rem, 3vw, 3rem); }
-  .filters { display: flex; gap: 24px; align-items: flex-start; flex: 0 1 900px; }
-  .filters > span { font-size: clamp(1rem, 1.35vw, 1.4rem); white-space: nowrap; padding-top: 6px; }
-  .pills { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; flex: 1; }
+  .track { display: flex; width: max-content; animation: scroll var(--time, 30s) linear infinite; }
+  .marquee:hover .track { animation-play-state: paused; }
+  .orgs { display: flex; list-style: none; }
+  .orgs li { white-space: nowrap; display: flex; align-items: center; }
+  .orgs li::after { content: '/'; color: #9A9DA1; padding: 0 .7em; }
+  .orgs span { position: relative; isolation: isolate; }
+  .orgs span::before {
+    content: ''; position: absolute; inset: 0 -6px; z-index: -1; opacity: 0;
+    background: var(--blue); filter: blur(7px); border-radius: 3px; transition: opacity .25s;
+  }
+  .orgs span:hover::before { opacity: .8; }
+  @keyframes scroll { to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee { -webkit-mask-image: none; mask-image: none; }
+    .track { width: auto; animation: none; }
+    .orgs { flex-wrap: wrap; row-gap: 6px; }
+  }
+
+  /* ---- banner ---- */
+  .hero { position: relative; width: 100%; aspect-ratio: 3840 / 1200; background: var(--gray); overflow: hidden; margin-top: 20px; }
+  .caption { text-align: right; color: #55606C; font-size: clamp(.75rem, .87vw, .95rem); line-height: 1.25; margin-top: 10px; }
+
+  /* ---- selected work ---- */
+  .projects-head { scroll-margin-top: 100px; margin: 18px 0 40px; }
+  .projects-head h2 { font-weight: 500; font-size: clamp(2rem, 3.1vw, 3.2rem); }
+  .filters { display: flex; align-items: center; gap: 14px; margin-top: 48px; }
+  .filters > span { flex: 0 0 15.5%; color: #77797C; font-size: clamp(.85rem, 1.1vw, 1.15rem); white-space: nowrap; }
+  .pills { display: flex; flex: 1; gap: 14px; }
   .pills button {
     font: inherit; font-size: 1rem; color: #000; cursor: pointer;
-    min-width: 30%; height: 38px; padding: 0 14px;
+    flex: 1; min-width: 0; height: 40px; padding: 0 10px; white-space: nowrap;
     background: var(--gray); border: 0; border-radius: 4px; transition: background .2s, box-shadow .2s;
   }
   .pills button:hover { box-shadow: 0 0 14px var(--blue); }
@@ -35,7 +66,8 @@
 
   .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 37px; }
   .card[hidden] { display: none; }
-  .box { aspect-ratio: 16 / 10; background: var(--gray); border-radius: 2px; overflow: hidden; }
+  .box { aspect-ratio: 16 / 10; background: var(--gray); border-radius: 2px; overflow: hidden; display: grid; place-items: center; }
+  .box h3 { font-weight: 500; font-size: clamp(1.3rem, 2.4vw, 2.5rem); text-align: center; padding: 0 16px; }
   /* videos you drop into a box or the hero will fill it */
   .box > video, .box > iframe, .hero > video, .hero > iframe {
     width: 100%; height: 100%; border: 0; object-fit: cover; display: block;
@@ -43,27 +75,17 @@
 
   @media (max-width: 900px) {
     .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
-    .filters { flex-basis: 100%; flex-direction: column; gap: 10px; }
-    .pills { justify-content: flex-start; width: 100%; }
+    .filters { flex-direction: column; align-items: stretch; gap: 10px; }
+    .filters > span { flex: none; }
+    .pills { flex-wrap: wrap; gap: 8px; }
+    .pills button { flex: 1 0 30%; }
   }
-  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) {
+    .grid { grid-template-columns: 1fr; }
+    .worked { flex-direction: column; align-items: stretch; gap: 0; }
+  }
 </style>
 </head>
-
-<script>
-  const SKIP_START = 1;    // seconds of black at the beginning
-  const SKIP_END = 1;    // seconds of black at the end
-  const banner = document.querySelector('.hero video');
-  (function watch() {
-    if (banner.duration && (banner.currentTime < SKIP_START ||
-        banner.currentTime > banner.duration - SKIP_END)) {
-      banner.currentTime = SKIP_START;
-    }
-    requestAnimationFrame(watch);
-  })();
-</script>
-
-
 <body>
   <script src="../shared/grain.js"></script>
   <script src="../shared/intro.js"></script>
@@ -72,11 +94,33 @@
     <header>
       <a class="name" href="../home/home.html">STACEY CHO</a>
       <nav>
-        <a href="#projects" aria-current="page">Projects</a>
+        <a href="#projects" aria-current="page">Work</a>
         <a href="../about/about.html">About</a>
-        <a href="../archived/archived.html">Archived</a>
+        <a href="../archived/archived.html">Archive</a>
       </nav>
     </header>
+    <section class="intro-block">
+      <p class="intro">I design <span class="glow">products</span> and build the <span class="glow">interactions</span> that bring them to life.</p>
+      <p class="sub">Currently: Design Engineering at Harvard / Research at MIT</p>
+
+      <div class="worked">
+        <span class="worked-label glow">Worked at or with:</span>
+        <div class="marquee">
+          <div class="track">
+            <!-- add or remove names here; the scrolling copies are made for you -->
+            <ul class="orgs">
+              <li><span>MIT DLab</span></li>
+              <li><span>Save the Children</span></li>
+              <li><span>Perkins</span></li>
+              <li><span>Harvard Art Museums</span></li>
+              <li><span>Omnicom</span></li>
+              <li><span>Hyosung TNS</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="hero">
       
       <!-- STACEY HOME VIDEO -->
@@ -90,7 +134,7 @@
     <p class="caption">“Passions” (2026)<br>Fully custom developed with Unity, Maya, VFX</p>
 
     <div class="projects-head" id="projects">
-      <h2>Projects</h2>
+      <h2>Selected work:</h2>
       <div class="filters">
         <span>Filter by keywords:</span>
         <div class="pills">
@@ -109,15 +153,15 @@
            Each word must match a button's data-filter. -->
       <!-- Project 1 -->
       <article class="card" data-keywords="keyword 1, keyword 2">
-        <div class="box" aria-label="Project 1 video placeholder"></div>
+        <div class="box"><h3>Perkins</h3></div>
       </article>
       <!-- Project 2 -->
       <article class="card" data-keywords="keyword 2, keyword 3">
-        <div class="box" aria-label="Project 2 video placeholder"></div>
+        <div class="box"><h3>2026 MIT Reality Hack</h3></div>
       </article>
       <!-- Project 3 -->
       <article class="card" data-keywords="keyword 3, keyword 4">
-        <div class="box" aria-label="Project 3 video placeholder"></div>
+        <div class="box"><h3>10th year special</h3></div>
       </article>
       <!-- Project 4 -->
       <article class="card" data-keywords="keyword 4, keyword 5">
@@ -137,6 +181,29 @@
 
 <script src="../shared/main.js"></script>
 <script>
+// ---------- "worked at or with" ticker ----------
+(() => {
+  const SPEED = 40;   // pixels per second
+  const track = document.querySelector('.track');
+  if (!track || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const original = track.innerHTML;
+  function build() {
+    track.innerHTML = original;
+    const list = track.firstElementChild;
+    const names = list.innerHTML;
+    // repeat the names until they are wider than the space, then double for a seamless loop
+    for (let i = 0; i < 10 && list.offsetWidth < track.parentElement.offsetWidth; i++) list.innerHTML += names;
+    const copy = list.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    track.appendChild(copy);
+    track.style.setProperty('--time', list.offsetWidth / SPEED + 's');
+  }
+  build();
+  document.fonts.ready.then(build);
+  let width = innerWidth;
+  addEventListener('resize', () => { if (innerWidth !== width) { width = innerWidth; build(); } });
+})();
+
 // ---------- keyword filtering (shows projects matching any selected keyword) ----------
 const buttons = [...document.querySelectorAll('.pills button')];
 const cards = [...document.querySelectorAll('.card')];

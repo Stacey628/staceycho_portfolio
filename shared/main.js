@@ -1,6 +1,6 @@
 // Shared by every page: moving ice, dust, header blur and the menu highlight.
 document.body.insertAdjacentHTML('afterbegin',
-  '<canvas id="ice" aria-hidden="true"></canvas><canvas id="dust" aria-hidden="true"></canvas>');
+  '<canvas id="ice" aria-hidden="true"></canvas>');
 
 // ---------- turn the header blur on once the page is scrolled ----------
 const header = document.querySelector('header');
@@ -211,86 +211,4 @@ onScroll();
     }
   });
   addEventListener('resize', () => { resize(); if (ready && still) requestAnimationFrame(frame); });
-})();
-
-// ---------- swirling micro dust ----------
-(() => {
-  // ---- tweak these ----
-  const DENSITY = 1 / 100;    // particles per pixel (smaller number = fewer)
-  const DRIFT   = 0.55;       // left-to-right speed
-  const SWIRL   = 0.45;       // how much they curl
-  const REACH   = 190;        // how far the mouse reaches, in pixels
-
-  const canvas = document.getElementById('dust'), ctx = canvas.getContext('2d');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mouse = { x: -9999, y: -9999, vx: 0, vy: 0 };
-  let W, H, dust = [];
-
-  function make() {
-    const depth = Math.random();
-    return { x: Math.random() * W, y: Math.random() * H, vx: 0, vy: 0, depth,
-             r: 1 + depth * depth * 1.1, phase: Math.random() * 6.28,
-             tone: Math.random() < .55 ? 0 : Math.random() < .85 ? 1 : 2 };
-  }
-  function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = innerWidth; H = innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    dust = Array.from({ length: Math.min(18000, Math.round(W * H * DENSITY)) }, make);
-    if (still) draw();
-  }
-  function draw() {
-    ctx.clearRect(0, 0, W, H);
-    // colours taken from the ice image: blue-grey grains, pale blue and white glints
-    const tones = [['#8A9BB2', .7], ['#FFFFFF', .95], ['#AFC3DE', .9]];
-    tones.forEach(([color, alpha], tone) => {
-      ctx.fillStyle = color; ctx.globalAlpha = alpha;
-      ctx.beginPath();                       // one path per colour keeps it fast
-      for (const p of dust) if (p.tone === tone) ctx.rect(p.x, p.y, p.r, p.r);
-      ctx.fill();
-    });
-  }
-  let last = 0;
-  function tick(now) {
-    const dt = Math.min((now - last) / 16.7 || 1, 3), t = now / 1000;
-    last = now;
-    for (const p of dust) {
-      // natural flow: rightward drift plus curling currents that don't bunch particles up
-      const u = p.x * .007 - t * .4, v = p.y * .007 + t * .25;
-      const fx = DRIFT * (.4 + p.depth) + Math.sin(u) * Math.cos(v) * SWIRL * 1.6 + Math.sin(p.phase + t) * .12;
-      const fy = -Math.cos(u) * Math.sin(v) * SWIRL * 1.6 + Math.cos(p.phase + t * 1.3) * .12;
-      p.vx += (fx - p.vx) * .03 * dt;
-      p.vy += (fy - p.vy) * .03 * dt;
-
-      // mouse: particles orbit the cursor and get swept along as it moves
-      const dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy);
-      if (d < REACH && d > 1) {
-        const f = (1 - d / REACH) * dt;
-        const push = d < 45 ? .9 : -.12;            // push away up close, pull in further out
-        p.vx += (dx / d * push - dy / d * .45) * f + mouse.vx * f * .06;
-        p.vy += (dy / d * push + dx / d * .45) * f + mouse.vy * f * .06;
-      }
-      p.x += p.vx * dt; p.y += p.vy * dt;
-
-      if (p.x > W + 5) { p.x = -5; p.y = Math.random() * H; }
-      if (p.x < -5) p.x = W + 5;
-      if (p.y > H + 5) p.y = -5;
-      if (p.y < -5) p.y = H + 5;
-    }
-    mouse.vx *= .85; mouse.vy *= .85;
-    draw();
-    requestAnimationFrame(tick);
-  }
-  addEventListener('pointermove', e => {
-    if (mouse.x > -9999) {
-      mouse.vx = Math.max(-30, Math.min(30, e.clientX - mouse.x));
-      mouse.vy = Math.max(-30, Math.min(30, e.clientY - mouse.y));
-    }
-    mouse.x = e.clientX; mouse.y = e.clientY;
-  });
-  document.documentElement.addEventListener('pointerleave', () => { mouse.x = mouse.y = -9999; });
-  addEventListener('resize', resize);
-  resize();
-  if (!still) requestAnimationFrame(tick);
 })();
